@@ -2,7 +2,8 @@
 import React, { useState } from 'react';
 import type { Recipe } from '../types.ts';
 import { RecipeCard } from './RecipeCard.tsx';
-import { BookmarkIcon, TagIcon, SearchIcon, XMarkIcon } from './icons.tsx';
+// Removed unused TagIcon import
+import { BookmarkIcon, SearchIcon, XMarkIcon } from './icons.tsx';
 
 interface SavedRecipesProps {
   recipes: Recipe[];

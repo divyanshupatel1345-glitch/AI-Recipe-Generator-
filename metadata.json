@@ -1,7 +1,5 @@
 {
   "name": "AI Recipe Generator New",
   "description": "A smart recipe generator powered by Gemini. Enter the ingredients you have on hand, and get a delicious recipe instantly. Perfect for using up leftovers and discovering new meal ideas.",
-  "requestFramePermissions": [
-    "microphone"
-  ]
+  "requestFramePermissions": []
 }

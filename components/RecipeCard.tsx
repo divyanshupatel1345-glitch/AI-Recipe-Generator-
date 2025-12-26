@@ -3,7 +3,8 @@ import React, { useState, useRef, useEffect, memo } from 'react';
 import { jsPDF } from "jspdf";
 import html2canvas from "html2canvas";
 import type { Recipe, LanguageCode } from '../types.ts';
-import { ClockIcon, ListIcon, BookOpenIcon, ChefHatIcon, ShareIcon, CheckIcon, ChartPieIcon, HeartIcon, TrashIcon, DownloadIcon, StarIcon, TagIcon, TwitterIcon, WhatsAppIcon, EnvelopeIcon, LinkIcon, PencilSquareIcon, LightBulbIcon, AdjustmentsIcon, PlayIcon, ChevronLeftIcon, ChevronRightIcon, XMarkIcon, SpeakerWaveIcon, SpeakerXMarkIcon, StopCircleIcon, SparklesIcon } from './icons.tsx';
+// Cleaned up imports: removed ChefHatIcon, ShareIcon, StarIcon, TagIcon, TwitterIcon, WhatsAppIcon, EnvelopeIcon, LinkIcon, PencilSquareIcon, AdjustmentsIcon, StopCircleIcon
+import { ClockIcon, ListIcon, BookOpenIcon, CheckIcon, ChartPieIcon, HeartIcon, TrashIcon, DownloadIcon, LightBulbIcon, PlayIcon, ChevronLeftIcon, ChevronRightIcon, XMarkIcon, SpeakerWaveIcon, SpeakerXMarkIcon, SparklesIcon } from './icons.tsx';
 
 interface RecipeCardProps {
   recipe: Recipe;
@@ -27,8 +28,8 @@ const LABELS: Record<LanguageCode, Record<string, string>> = {
     ru: { prep: 'Подготовка', cook: 'Готовка', nutrition: 'Питательность', ingredients: 'Ингредиенты', instructions: 'Инструкции', calories: 'Калории', protein: 'Белки', carbs: 'Углеводы', fats: 'Жиры', rate: 'Оценить', enjoy: 'Приятного аппетита!', protips: "Советы шеф-повара" },
     jp: { prep: '準備', cook: '調理', nutrition: '1人分あたりの栄養素', ingredients: '材料', instructions: '作り方', calories: 'カロリー', protein: 'タンパク質', carbs: '炭水化物', fats: '脂質', rate: '評価', enjoy: '召し上がれ！', protips: "シェフのコツ" },
     ko: { prep: '준비', cook: '요리', nutrition: '영양 성분', ingredients: '재료', instructions: '조리법', calories: 'カロリー', protein: '단백질', carbs: '탄수화물', fats: '지방', rate: '평가', enjoy: '맛있게 드세요!', protips: "셰프의 팁" },
-    zh: { prep: '准备', cook: '烹饪', nutrition: '每份营养', ingredients: '配料', instructions: '步骤', calories: '卡路里', protein: '蛋白质', carbs: '碳水化合物', fats: '脂肪', rate: '评分', enjoy: '请享用！', protips: "大厨贴士" },
-    hi: { prep: 'तैयारी', cook: 'पकाने का समय', nutrition: 'पोषण प्रति सर्विंग', ingredients: 'सामग्री', instructions: 'निर्देश', calories: 'कैलोरी', protein: 'प्रोटीन', carbs: 'कार्ब्स', fats: 'वसा', rate: 'मूल्यांकन', enjoy: 'भोजन का आनंद लें!', protips: "शेफ के सुझाव" },
+    zh: { prep: '准备', cook: '烹饪', nutrition: '每份营养', ingredients: '配料', instructions: '步骤', calories: '卡路里', protein: '蛋白质', carbs: '炭水化物', fats: '脂肪', rate: '评分', enjoy: '请享用！', protips: "大厨贴士" },
+    hi: { prep: 'तैयारी', cook: 'पकाने का समय', nutrition: 'पोषण प्रति सर्विंग', ingredients: 'सामग्री', instructions: 'निर्देश', calories: 'कैلوरी', protein: 'प्रोटीन', carbs: 'कार्ब्स', fats: 'वसा', rate: 'मूल्यांकन', enjoy: 'भोजन का आनंद लें!', protips: "शेफ के सुझाव" },
     bn: { prep: 'প্রস্তুতি', cook: 'রান্না', nutrition: 'প্রতি পরিবেশন পুষ্টি', ingredients: 'উপকরণ', instructions: 'নির্দেশাবলী', calories: 'ক্যালোরি', protein: 'প্রোটিন', carbs: 'কার্বস', fats: 'চর্বি', rate: 'রেটিং', enjoy: 'খাবারটি উপভোগ করুন!', protips: "শেফ টিপস" },
     ta: { prep: 'தயாரிப்பு', cook: 'சமையல்', nutrition: 'ஊட்டச்சத்து', ingredients: 'தேவையான பொருட்கள்', instructions: 'செய்முறை', calories: 'கலோரிகள்', protein: 'புரதம்', carbs: 'மாவுச்சத்து', fats: 'கொழுப்பு', rate: 'மதிப்பிடு', enjoy: 'உணவை அனுபவிக்கவும்!', protips: "சமையல் குறிப்புகள்" },
     te: { prep: 'తయారీ', cook: 'వంట సమయం', nutrition: 'పోషకాహారం', ingredients: 'కావలసినవి', instructions: 'తయారీ విధానం', calories: 'కేలరీలు', protein: 'ప్రోటీన్', carbs: 'పిండి పదార్థాలు', fats: 'కొవ్వులు', rate: 'రేట్ చేయండి', enjoy: 'భోజనాన్ని ఆస్వాదించండి!', protips: "వంట చిట్కాలు" },
